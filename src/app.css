@@ -1,0 +1,43 @@
+:root {
+    /* spacing */
+
+
+    /* corner */
+    --b-rad-min: 0.3rem;
+    --b-rad-med: 0.5rem;
+    --b-rad-max: 0.8rem;
+
+    /* colors */
+    --color-primary: #107AB0;
+    --color-secondary: blue;
+    --color-tertiary: red;
+    --color-border: lightgray;
+    --color-shadow: rgb(39, 39, 39);
+
+    --color-p-l:#5fb1db;
+}
+body {
+    box-sizing: border-box;
+    margin: 0px;
+}
+
+.text-input {
+    height: 1.5rem;
+}
+
+.shadow-med {
+    box-shadow: 2px 2px var(--color-shadow);
+}
+.shadow-min {
+    box-shadow: 2px 1px var(--color-shadow);
+}
+
+/* buttons */
+.btn-primary {
+    background-color: var(--color-primary);
+    padding: 0.5rem 0.3rem;
+    color: white;
+    border-radius: var(--b-rad-min);
+    border: none;
+    /* border: 1px solid var(--color-border) */
+}
