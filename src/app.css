@@ -16,8 +16,10 @@
 
     --color-p-l:#5fb1db;
 }
-body {
+* {
     box-sizing: border-box;
+}
+body {
     margin: 0px;
 }
 

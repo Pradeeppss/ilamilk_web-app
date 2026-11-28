@@ -10,4 +10,14 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+<section class="layout-container" >
+		{@render children()}
+</section>
+
+
+<style>
+	.layout-container {
+		width: 100vw;
+        height: 100vh;
+	}
+</style>
