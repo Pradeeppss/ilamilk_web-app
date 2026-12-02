@@ -3,27 +3,52 @@
 
 
     /* corner */
+    --b-rad-in-min: 0.2rem;
     --b-rad-min: 0.3rem;
     --b-rad-med: 0.5rem;
     --b-rad-max: 0.8rem;
 
     /* colors */
     --color-primary: #107AB0;
-    --color-secondary: blue;
+    --color-secondary: #F88379;
     --color-tertiary: red;
     --color-border: lightgray;
-    --color-shadow: rgb(39, 39, 39);
+    --color-shadow: rgb(200, 200, 200);
+
+    --color-active: rgb(245, 245, 245);
+    --color-icon:rgb(89, 89, 89);
 
     --color-p-l:#5fb1db;
 }
+/* global stles */
+@font-face {
+    font-family: 'Gelasio';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Gelasio Regular'), local('Gelasio-Regular'), url(https://fonts.gstatic.com/s/gelasio/v1/cIf9MaFfvUQxTTqS9C6hYQ.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 * {
     box-sizing: border-box;
+    font-family: Gelasio;
+}
+input,
+textarea,
+select,
+button {
+  font-family: inherit; /* or your specific font stack */
+  font-size: inherit;
 }
 body {
     margin: 0px;
 }
 
-
+/* utility */
+.flex {
+    display: flex;
+    /* align-items: center; */
+    gap: 0.5rem;
+}
 
 .text-input {
     height: 1.5rem;
@@ -37,6 +62,30 @@ body {
 }
 
 /* buttons */
+.btn {
+    background-color: transparent;
+    border: none;
+    border-radius: var(--b-rad-min);
+    
+    &:hover {
+        cursor: pointer;
+    }
+}
+.reactive-btn {
+    transition: box-shadow 90ms ease-in;
+    box-shadow: 0px 0px var(--color-shadow);
+
+    &:hover:not(:disabled) {
+        background-color: var(--color-active);
+        box-shadow: 1px 1px 1px 1px var(--color-shadow);
+    }
+
+    &:active:not(:disabled) {
+        box-shadow: 0px 0px var(--color-shadow);
+    }
+
+}
+
 .btn-primary {
     background-color: var(--color-primary);
     padding: 0.5rem 0.3rem;
@@ -44,4 +93,63 @@ body {
     border-radius: var(--b-rad-min);
     border: none;
     /* border: 1px solid var(--color-border) */
+}
+
+.icon-btn {
+    background-color: transparent;
+    border: 1px solid lightgray;
+    color: var(--color-icon);
+    padding: 0.2rem;
+    margin: 0rem;
+    height: calc(2.4rem + 2px);
+    border-radius: var(--b-rad-min);
+}
+
+
+
+/* icons */
+.icon {
+    display: inline-block;
+    color: var(--color-icon);
+    height: 2rem;
+    width: 2rem;
+    background-color: currentColor;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    margin: 0;
+    padding: 0;
+}
+
+.icon-home {
+    mask-image: url('./lib/assets/icons/home.svg');
+    webkit-mask-image: url('./lib/assets/icons/home.svg');
+}
+.icon-left {
+    mask-image: url('./lib/assets/icons/left.svg');
+    webkit-mask-image: url('./lib/assets/icons/left.svg');
+}
+.icon-right {
+    mask-image: url('./lib/assets/icons/right.svg');
+    webkit-mask-image: url('./lib/assets/icons/right.svg');
+}
+.icon-filter {
+    mask-image: url('./lib/assets/icons/filter.svg');
+    webkit-mask-image: url('./lib/assets/icons/filter.svg');
+}
+.icon-plus {
+    mask-image: url('./lib/assets/icons/plus.svg');
+    webkit-mask-image: url('./lib/assets/icons/plus.svg');
+}
+.icon-search {
+    mask-image: url('./lib/assets/icons/search.svg');
+    webkit-mask-image: url('./lib/assets/icons/search.svg');
+}
+.icon-trash {
+    mask-image: url('./lib/assets/icons/trash.svg');
+    webkit-mask-image: url('./lib/assets/icons/trash.svg');
+}
+.icon-close {
+    mask-image: url('./lib/assets/icons/close.svg');
+    webkit-mask-image: url('./lib/assets/icons/close.svg');
 }
