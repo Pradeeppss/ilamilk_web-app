@@ -9,7 +9,11 @@
     let dialog: HTMLDialogElement | undefined = $state(); 
 
     $effect(() => {
-        if (showModal) dialog?.showModal();
+        if (showModal) {
+            dialog?.showModal() 
+        }else {
+            dialog?.close();
+        } 
     })
 
     function onClose() {
@@ -49,7 +53,7 @@
     .title {
         font-size: 1.3rem;
         font-weight: bold;
-        padding-inline: 0.2rem;
+        padding-inline: 0.4rem;
     }
     .close-btn{
         padding: 0px;
@@ -61,6 +65,6 @@
     }
 
     .body {
-        padding: 0.5rem;
+        padding: 0.5rem 0.7rem;
     }
 </style>

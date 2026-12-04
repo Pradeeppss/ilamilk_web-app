@@ -9,9 +9,24 @@
     let showModal = $state(false);
     let {list}: Props = $props() 
 
-    console.log(list)
+
+    function handleSubmit(e: SubmitEvent) {
+        e.preventDefault()
+        // e.stopPropagation()
+        const form =  e.currentTarget as HTMLFormElement;
+        if(!form) return;
+        const data = new FormData(form)
+        console.log(data)
+
+    }
+
+
     function showAddCustomerModal() {
         showModal = true;
+    }
+
+    function handleFormCancel() {
+        showModal = false
     }
 </script>
 
@@ -49,10 +64,39 @@
             </div>
         {/each}
     </div>
-    <Modal bind:showModal title="Add customer">
-        <section>
-            Hello new customer
-        </section>
+    <Modal bind:showModal title="Add New Customer">
+        <form onsubmit={handleSubmit}>
+            <div class="input-container">
+                <label for="name">Name</label>
+                <input type="text" name="name" id="name">
+            </div>
+            <div class="input-container">
+                <label for="house_name">House name</label>
+                <input type="text" name="house_name" id="house_name">
+            </div>
+            <div class="input-container">
+                <label for="identification">Description</label>
+                <input type="text" name="identification" id="identification">
+            </div>
+            <div class="input-container">
+                <label for="amount_unit">Units</label>
+                <input type="number" step="0.5" name="amount_unit" id="amount_unit">
+            </div>
+            <div class="input-container">
+                <label for="discount_per_day">Discount per day</label>
+                <input type="number" name="discount_per_day" id="discount_per_day">
+            </div>
+            <div class="input-container">
+                <label for="discount_per_unit">Discount per unit</label>
+                <input type="number" name="discount_per_unit" id="discount_per_unit">
+            </div>
+
+            <div class="btn-container">
+                <button type="button" onclick={handleFormCancel} class="btn reactive-btn btn-cancel">Cancel</button>
+                <button class="btn reactive-btn btn-primary">Create</button>
+            </div>
+        </form>
+        
     </Modal>
 </section>
 
@@ -121,5 +165,27 @@
     .desc {
         font-size: 0.9rem;
         color: var(--color-icon);
+    }
+
+    /* modal */
+    .input-container {
+        display: flex;
+        flex-direction: column;
+        /* gap: 0.1rem; */
+        margin-bottom: 0.5rem;
+
+        label {
+            /* color: var(--color-icon); */
+            text-transform: capitalize;
+        }
+        input {
+            height: 2.3rem;
+            padding: 0.3rem;
+        }
+    }
+    .btn-container {
+        display: flex;
+        justify-content: right;
+        gap: 0.5rem;
     }
 </style>

@@ -88,11 +88,25 @@ body {
 
 .btn-primary {
     background-color: var(--color-primary);
-    padding: 0.5rem 0.3rem;
+    padding: 0.5rem;
     color: white;
-    border-radius: var(--b-rad-min);
-    border: none;
-    /* border: 1px solid var(--color-border) */
+
+    &:hover:not(:disabled),
+    &:focus:not(:disabled) {
+        background-color:color-mix(in oklab, var(--color-primary) 90%, black 10%) ;
+        box-shadow: 1px 1px 1px 1px var(--color-shadow);
+    }
+}
+.btn-cancel {
+    background-color: var(--color-secondary);
+    padding: 0.5rem;
+    color: white;
+    
+    &:hover:not(:disabled),
+    &:focus:not(:disabled) {
+        background-color:color-mix(in oklab, var(--color-secondary) 90%, black 10%) ;
+        box-shadow: 1px 1px 1px 1px var(--color-shadow);
+    }
 }
 
 .icon-btn {
